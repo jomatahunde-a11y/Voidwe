@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naija Daily Quotes - Motivation & Wisdom</title>
+    <meta name="description" content="Get fresh Naija motivational quotes daily. Random backgrounds, pure inspiration.">
+    
+    <!-- REPLACE ca-pub-YOUR_ID WITH YOUR REAL ADSENSE ID -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ID"
+     crossorigin="anonymous"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: white;
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background-image 0.8s ease;
+        }
+        .overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        nav { text-align: center; padding: 15px; }
+        nav a { color: #00ff88; margin: 0 12px; text-decoration: none; font-weight: 500; }
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .quote-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 20px 0;
+        }
+        #quote { font-size: 1.8rem; line-height: 1.4; margin-bottom: 15px; font-weight: 300; }
+        #author { font-size: 1.1rem; color: #00ff88; font-style: italic; }
+        .btn {
+            background: #00ff88;
+            color: #000;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 15px 10px;
+            transition: transform 0.2s;
+        }
+        .btn:active { transform: scale(0.95); }
+        .ad-box {
+            margin: 25px auto;
+            max-width: 728px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        footer { text-align: center; padding: 20px; font-size: 0.9rem; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+
+        <div class="main">
+            <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Naija Daily Quotes 🇳🇬</h1>
+            <p style="opacity: 0.9; margin-bottom: 20px;">Refresh your mind, refresh the page</p>
+            
+            <div class="quote-box">
+                <div id="quote">Loading wisdom...</div>
+                <div id="author"></div>
+            </div>
+
+            <!-- AdSense Ad Unit - Replace data-ad-slot -->
+            <div class="ad-box">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-YOUR_ID"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+
+            <div>
+                <button class="btn" onclick="newQuote()">New Quote</button>
+                <button class="btn" onclick="shareQuote()" style="background: white;">Share</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Naija Daily Quotes. Built with Spck Editor.</p>
+        </footer>
+    </div>
+
+    <script>
+        const quotes = [
+            {q: "Hustle go pay, but no forget to rest. Even generator need break.", a: "Lagos Proverb"},
+            {q: "If plan A no work, remember say alphabet get 25 more letters.", a: "Nigerian Wisdom"},
+            {q: "No let wetin you dey chop make you forget where you dey go.", a: "Mama Nkechi"},
+            {q: "Data is expensive, but ignorance cost pass.", a: "Tech Bro"},
+            {q: "When life give you lemon, add sugar and sell Zobo.", a: "Street Economist"},
+            {q: "Success na like NEPA light - e go come, just no know when.", a: "Patient Hustler"},
+            {q: "You no fit pour from empty cup. Charge your power bank first.", a: "Self-Care Guru"},
+            {q: "Small small na im monkey dey chop banana. Consistency win.", a: "Old School"},
+            {q: "Problem no dey finish, but enjoyment must dey.", a: "Weekend Philosopher"},
+            {q: "Your village people no dey sleep, but God no dey sleep too.", a: "Faith Keepers"}
+        ];
+
+        const backgrounds = [
+            'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=1920', // Lagos
+            'https://images.unsplash.com/photo-1485872299829-c673f5194813?w=1920', // Abstract
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920', // Nature
+            'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920', // Mountains
+            'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920'  // Sky
+        ];
+        
+        function newQuote() {
+            const randomQ = quotes[Math.floor(Math.random() * quotes.length)];
+            const randomBg = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            
+            document.getElementById('quote').textContent = `"${randomQ.q}"`;
+            document.getElementById('author').textContent = `— ${randomQ.a}`;
+            document.body.style.backgroundImage = `url(${randomBg})`;
+        }
+        
+        function shareQuote() {
+            const text = document.getElementById('quote').textContent;
+            if (navigator.share) {
+                navigator.share({title: 'Naija Quote', text: text});
+            } else {
+                navigator.clipboard.writeText(text);
+                alert('Quote copied! Paste am for WhatsApp 😂');
+            }
+        }
+        
+        // Load on start
+        newQuote();
+    </script>
+</body>
+</html>
